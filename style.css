@@ -1,0 +1,650 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #f5f3ff;
+    background:
+        radial-gradient(circle at 15% 20%, #30205c, transparent 35%),
+        radial-gradient(circle at 85% 80%, #103b50, transparent 35%),
+        #080b1c;
+}
+
+/* Etoiles */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.etoile {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: scintiller 3s infinite alternate;
+}
+
+@keyframes scintiller {
+    from {
+        opacity: 0.15;
+    }
+
+    to {
+        opacity: 0.9;
+    }
+}
+
+/* En-tete */
+
+header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 6%;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #c4b5fd;
+}
+
+.edition {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9295b5;
+}
+
+/* Conteneur */
+
+.container {
+    position: relative;
+    width: 760px;
+    max-width: 94%;
+    margin: 40px auto;
+    padding: 35px;
+    background: #15172cdd;
+    border: 1px solid #ffffff20;
+    border-radius: 25px;
+    box-shadow: 0 0 70px #7655dd20;
+    backdrop-filter: blur(15px);
+}
+
+.page {
+    text-align: center;
+    animation: apparition 0.6s ease;
+}
+
+.cache {
+    display: none !important;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Titres */
+
+.badge {
+    display: inline-block;
+    background: #8b5cf620;
+    color: #c4b5fd;
+    border: 1px solid #8b5cf650;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    letter-spacing: -2px;
+    margin: 20px 0 5px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #a78bfa, #67e8f9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+h2 {
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+p {
+    color: #aeb0ca;
+    line-height: 1.6;
+}
+
+/* Planetes */
+
+.planetes {
+    display: flex;
+    gap: 15px;
+    margin: 35px 0;
+}
+
+.carte {
+    flex: 1;
+    min-width: 0;
+    background: #ffffff05;
+    border: 1px solid #ffffff18;
+    border-radius: 18px;
+    padding: 25px 10px 15px;
+    transition: 0.3s;
+}
+
+.carte:hover {
+    transform: translateY(-8px);
+    border-color: #a78bfa;
+    background: #a78bfa10;
+}
+
+.carte small {
+    color: #8e91b0;
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.carte h3 {
+    margin: 10px 0 0;
+}
+
+.carte p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+.planete {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    animation: flotter 4s infinite ease-in-out;
+}
+
+.html {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #ffe0aa,
+        #ef7544 40%,
+        #742044 80%
+    );
+
+    box-shadow: 0 0 35px #f9731650;
+}
+
+.css {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #b3f5ff,
+        #438bdf 40%,
+        #29216b 80%
+    );
+
+    box-shadow: 0 0 35px #38bdf850;
+    animation-delay: 0.5s;
+}
+
+.js {
+    background: radial-gradient(
+        circle at 30% 25%,
+        #fffac2,
+        #e7b83f 40%,
+        #744319 80%
+    );
+
+    box-shadow: 0 0 35px #facc1550;
+    animation-delay: 1s;
+}
+
+@keyframes flotter {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Formulaire */
+
+form {
+    text-align: left;
+}
+
+label {
+    font-size: 14px;
+    color: #c4b5fd;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    margin: 10px 0;
+    border: 1px solid #ffffff25;
+    background: #0b0d20;
+    color: white;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 15px #a78bfa25;
+}
+
+#erreur {
+    color: #fb7185;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Boutons */
+
+button {
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.principal {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 15px;
+    background: linear-gradient(110deg, #7c3aed, #4f78df);
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 5px 25px #7c3aed30;
+}
+
+.principal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 30px #8b5cf660;
+}
+
+.secondaire {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+    background: transparent;
+    color: #c4b5fd;
+}
+
+.secondaire:hover {
+    background: #a78bfa15;
+}
+
+.informations {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: #9295b5;
+    margin: 20px 0;
+}
+
+/* Statistiques */
+
+.statistiques {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.statistiques div {
+    flex: 1;
+    padding: 15px 5px;
+    background: #ffffff05;
+    border: 1px solid #ffffff15;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.statistiques small {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #9295b5;
+}
+
+.statistiques p {
+    color: #c4b5fd;
+    font-weight: bold;
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+#temps {
+    color: #67e8f9;
+}
+
+/* Barres de progression */
+
+.barre {
+    height: 7px;
+    background: #ffffff10;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 25px 0;
+}
+
+#progression {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #a78bfa, #67e8f9);
+    transition: width 0.5s;
+}
+
+#barreTemps {
+    height: 100%;
+    width: 100%;
+    background: #67e8f9;
+    transition: width 0.4s;
+}
+
+.missions {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.missions span {
+    flex: 1;
+    border: 1px solid #ffffff15;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 12px;
+    color: #9295b5;
+}
+
+.missions .active {
+    background: #8b5cf625;
+    border-color: #a78bfa;
+    color: #e9d5ff;
+}
+
+.missions .complete {
+    color: #6ee7b7;
+    border-color: #6ee7b750;
+}
+
+/* Questions */
+
+.question-box {
+    text-align: left;
+    margin-top: 30px;
+}
+
+#numero {
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#question {
+    line-height: 1.4;
+}
+
+.choix {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+    background: #ffffff05;
+    color: #e4e4f2;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.lettre {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #ffffff10;
+    color: #c4b5fd;
+    font-weight: bold;
+}
+
+.choix:hover:not(:disabled) {
+    background: #a78bfa15;
+    transform: translateX(4px);
+}
+
+.selection {
+    background: #8b5cf630;
+    border-color: #a78bfa;
+}
+
+.correct {
+    background: #10b98120;
+    border-color: #34d399;
+    color: #a7f3d0;
+}
+
+.incorrect {
+    background: #f43f5e20;
+    border-color: #fb7185;
+    color: #fecdd3;
+}
+
+.choix:disabled {
+    cursor: default;
+}
+
+#correction {
+    padding: 5px;
+    font-size: 14px;
+    min-height: 20px;
+}
+
+/* Resultats */
+
+#medaille {
+    font-size: 75px;
+    margin: 20px 0;
+    animation: flotter 3s infinite;
+}
+
+#rang {
+    color: #c4b5fd;
+    font-size: 30px;
+}
+
+.cercle-score {
+    width: 155px;
+    height: 155px;
+    margin: 25px auto;
+    border: 5px solid #a78bfa;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 35px #a78bfa40;
+}
+
+#pourcentage {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.cercle-score small {
+    color: #c4b5fd;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.bilan {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.bilan div {
+    flex: 1;
+    background: #ffffff08;
+    border: 1px solid #ffffff15;
+    border-radius: 12px;
+    padding: 15px 5px;
+}
+
+.bilan h3 {
+    font-size: 25px;
+    margin: 5px;
+    color: #a78bfa;
+}
+
+.bilan p {
+    font-size: 12px;
+}
+
+.rapport-item {
+    text-align: left;
+    padding: 15px;
+    margin: 10px 0;
+    background: #ffffff05;
+    border-radius: 10px;
+    border-left: 3px solid #a78bfa;
+}
+
+.rapport-item p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+#sauvegarde {
+    color: #6ee7b7;
+}
+
+/* Classement */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0;
+}
+
+th, td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #ffffff15;
+}
+
+th {
+    color: #c4b5fd;
+    font-size: 13px;
+}
+
+td {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    position: relative;
+    text-align: center;
+    color: #9295b5;
+    font-size: 12px;
+    padding: 20px;
+    letter-spacing: 1px;
+}
+
+/* Responsive */
+
+@media screen and (max-width: 600px) {
+
+    header {
+        padding: 20px;
+    }
+
+    .edition {
+        display: none;
+    }
+
+    .container {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .planetes {
+        gap: 8px;
+    }
+
+    .carte {
+        padding: 15px 5px;
+    }
+
+    .planete {
+        width: 48px;
+        height: 48px;
+    }
+
+    .carte h3 {
+        font-size: 13px;
+    }
+
+    .carte small {
+        font-size: 8px;
+    }
+
+    .carte p {
+        font-size: 11px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .statistiques p {
+        font-size: 14px;
+    }
+
+    .choix {
+        font-size: 13px;
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

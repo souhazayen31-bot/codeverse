@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODEVERSE - Mission Web Developer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="stars"></div>
+
+    <header>
+        <div class="logo">✦ CODEVERSE</div>
+        <div class="edition">WEB DEVELOPER EDITION</div>
+    </header>
+
+    <main class="container">
+
+        <!-- Accueil -->
+
+        <section id="accueil" class="page">
+
+            <span class="badge">✦ UNE NOUVELLE MISSION</span>
+
+            <h1>CODE<span>VERSE</span></h1>
+
+            <h2>Explore. Apprends. Conquiers.</h2>
+
+            <p>
+                Trois planètes. Douze défis. Une mission.
+                <br>
+                Es-tu prêt à conquérir l'univers du code ?
+            </p>
+
+            <div class="planetes">
+
+                <div class="carte">
+                    <div class="planete html"></div>
+                    <small>MISSION 01</small>
+                    <h3>HTML</h3>
+                    <p>La structure</p>
+                </div>
+
+                <div class="carte">
+                    <div class="planete css"></div>
+                    <small>MISSION 02</small>
+                    <h3>CSS</h3>
+                    <p>Le design</p>
+                </div>
+
+                <div class="carte">
+                    <div class="planete js"></div>
+                    <small>MISSION 03</small>
+                    <h3>JavaScript</h3>
+                    <p>L'interactivité</p>
+                </div>
+
+            </div>
+
+            <form id="formulaire">
+
+                <label for="nom">Ton nom de code</label>
+
+                <input type="text" id="nom"
+                       placeholder="Ex : AstroDev"
+                       maxlength="25" required>
+
+                <p id="erreur"></p>
+
+                <button type="submit" class="principal">
+                    🚀 Lancer la mission
+                </button>
+
+            </form>
+
+            <div class="informations">
+                <span>12 questions</span>
+                <span>20 sec / question</span>
+                <span>1200 XP</span>
+            </div>
+
+            <button class="secondaire" onclick="afficherClassement()">
+                🏆 Voir le classement
+            </button>
+
+        </section>
+
+
+        <!-- Quiz -->
+
+        <section id="quiz" class="page cache">
+
+            <div class="statistiques">
+
+                <div>
+                    <small>EXPLORATEUR</small>
+                    <p id="joueur"></p>
+                </div>
+
+                <div>
+                    <small>EXPÉRIENCE</small>
+                    <p id="score">0 XP</p>
+                </div>
+
+                <div>
+                    <small>CHRONO</small>
+                    <p id="temps">20 s</p>
+                </div>
+
+            </div>
+
+            <div class="barre">
+                <div id="progression"></div>
+            </div>
+
+            <div class="missions">
+                <span id="missionHTML">01 HTML</span>
+                <span id="missionCSS">02 CSS</span>
+                <span id="missionJS">03 JS</span>
+            </div>
+
+            <div class="question-box">
+
+                <span id="categorie" class="badge"></span>
+
+                <p id="numero"></p>
+
+                <h2 id="question"></h2>
+
+                <div id="reponses"></div>
+
+                <p id="correction" aria-live="polite"></p>
+
+                <button id="valider" class="principal"
+                        onclick="valider()">
+                    Valider ma réponse
+                </button>
+
+                <button id="suivant" class="principal cache"
+                        onclick="suivant()">
+                    Continuer la mission →
+                </button>
+
+            </div>
+
+            <div class="barre">
+                <div id="barreTemps"></div>
+            </div>
+
+        </section>
+
+
+        <!-- Resultat -->
+
+        <section id="resultat" class="page cache">
+
+            <span class="badge">MISSION TERMINÉE</span>
+
+            <div id="medaille">🏆</div>
+
+            <h2 id="rang"></h2>
+
+            <p id="messageFinal"></p>
+
+            <div class="cercle-score">
+                <span id="pourcentage"></span>
+                <small>RÉUSSITE</small>
+            </div>
+
+            <div class="bilan">
+
+                <div>
+                    <h3 id="bonnes"></h3>
+                    <p>Bonnes réponses</p>
+                </div>
+
+                <div>
+                    <h3 id="mauvaises"></h3>
+                    <p>Erreurs</p>
+                </div>
+
+                <div>
+                    <h3 id="xpFinal"></h3>
+                    <p>XP gagnés</p>
+                </div>
+
+            </div>
+
+            <h3>Rapport de mission</h3>
+
+            <div id="rapport"></div>
+
+            <p id="sauvegarde"></p>
+
+            <button class="principal" onclick="sauvegarder()">
+                💾 Sauvegarder mon résultat
+            </button>
+
+            <button class="secondaire" onclick="recommencer()">
+                ↻ Nouvelle mission
+            </button>
+
+            <button class="secondaire" onclick="afficherClassement()">
+                🏆 Classement
+            </button>
+
+        </section>
+
+
+        <!-- Classement -->
+
+        <section id="classement" class="page cache">
+
+            <span class="badge">HALL OF FAME</span>
+
+            <h2>🏆 Les meilleurs explorateurs</h2>
+
+            <p>Les légendes de l'univers Codeverse.</p>
+
+            <div class="table-container">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Rang</th>
+                            <th>Joueur</th>
+                            <th>Score</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listeScores"></tbody>
+
+                </table>
+            </div>
+
+            <button class="principal" onclick="recommencer()">
+                Retour à l'accueil
+            </button>
+
+            <button class="secondaire" onclick="effacerClassement()">
+                Effacer le classement
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        CODEVERSE © 2026 · Made for curious minds ✦
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
